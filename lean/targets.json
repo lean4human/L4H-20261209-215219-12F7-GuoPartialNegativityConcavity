@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215219-12F7-GuoPartialNegativityConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a complex density matrix $A$ of dimension $d\\ge 2$, write its eigenvalues in decreasing order, counting multiplicities, as $\\delta_1(A)\\ge\\delta_2(A)\\ge\\cdots\\ge\\delta_d(A)$. The reduced function of partial negativity is\n$$\\hat{h}(A)=\\sqrt{\\delta_1(A)\\delta_2(A)}.$$\n\nIs $\\hat{h}$ concave on the density matrices in every finite dimension $d\\ge 2$? That is, for every pair of density matrices $\\rho,\\sigma$ of the same dimension $d$ and every $t\\in[0,1]$, does\n$$\\hat{h}\\bigl(t\\rho+(1-t)\\sigma\\bigr)\\ \\ge\\ t\\,\\hat{h}(\\rho)+(1-t)\\,\\hat{h}(\\sigma)$$\nhold?",
+          "title": "Guo’s conjecture on concavity of the reduced function of partial negativity",
+          "value": "Proposition 2 gives concavity of the reduced function as a necessary condition for an entanglement measure to be an entanglement monotone. The conjecture tests that condition for the spectral function formed from the two largest eigenvalues."
+        },
+        "zh": {
+          "statement": "对维数 $d\\ge 2$ 的复密度矩阵 $A$，将其特征值按从大到小排列并计入重数，记为 $\\delta_1(A)\\ge\\delta_2(A)\\ge\\cdots\\ge\\delta_d(A)$。部分负性的约化函数定义为\n$$\\hat{h}(A)=\\sqrt{\\delta_1(A)\\delta_2(A)}.$$\n\n$\\hat{h}$ 在每个有限维数 $d\\ge 2$ 的密度矩阵集合上都具有凹性吗？也就是说，对任意两个同为 $d$ 维的密度矩阵 $\\rho,\\sigma$ 及任意 $t\\in[0,1]$，是否恒有\n$$\\hat{h}\\bigl(t\\rho+(1-t)\\sigma\\bigr)\\ \\ge\\ t\\,\\hat{h}(\\rho)+(1-t)\\,\\hat{h}(\\sigma)$$\n成立？",
+          "title": "Yu Guo 的部分负性约化函数凹性猜想",
+          "value": "原文命题 2 给出一个必要条件，即纠缠单调量的约化函数具有凹性。本猜想考察由两个最大特征值定义的谱函数是否满足这一条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yu Guo"
+        ],
+        "locator": "Printed p. 10, the paragraph after Eq. (15), “We conjecture that ĥ is concave [44].” The partial negativity and its reduced function are defined in Eqs. (14)–(15) on p. 9. The reduced-function concavity inequality follows Eq. (3) on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Yu Guo poses ordinary concavity as a conjecture in arXiv:2212.06521v6. The example on p. 10 establishes failure of strict concavity in dimension three. TrureTuring refutes ordinary concavity for the full conjecture in D5.S3.Quantum.Entanglement.PartialNegativityConcavityRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "da07fea542f75db96591c9d4b3a16b680b35a5ab",
+        "sha256": "8122bd0939ad88de6a09a8bcdd70d890b9f08ea075c2cee3b2639c59fcb39238"
+      },
+      "state": "preparing",
+      "target_digest": "6888a556745f8cbf2bfa8465caf169e454adcbaa504765b5f0753ee52d1df8d9"
+    }
+  }
 }
