@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is $\\hat{h}$ concave on the density matrices in every finite dimension $d\\ge 2$?",
+      "id": "finite-dimensions",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both matrices lie in $\\mathbb C^{d\\times d}$, are positive semidefinite, and have trace one.",
+      "id": "density-matrices",
+      "lean_fragment": "  ∀ d : ℕ, 2 ≤ d → ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ,\n    ρ.PosSemidef → ρ.trace = 1 → σ.PosSemidef → σ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex density matrix $A$ of dimension $d\\ge 2$, write its eigenvalues in decreasing order, counting multiplicities, as $\\delta_1(A)\\ge\\delta_2(A)\\ge\\cdots\\ge\\delta_d(A)$.",
+      "id": "ordered-spectrum",
+      "lean_fragment": "  Real.sqrt (((A.charpoly.roots.map Complex.re).sort (· ≥ ·)).getD 0 0 *\n    ((A.charpoly.roots.map Complex.re).sort (· ≥ ·)).getD 1 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reduced function of partial negativity is\n$$\\hat{h}(A)=\\sqrt{\\delta_1(A)\\delta_2(A)}.$$",
+      "id": "reduced-function",
+      "lean_fragment": "noncomputable def guoPartialNegativityReduced {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  Real.sqrt (((A.charpoly.roots.map Complex.re).sort (· ≥ ·)).getD 0 0 *\n    ((A.charpoly.roots.map Complex.re).sort (· ≥ ·)).getD 1 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, for every pair of density matrices $\\rho,\\sigma$ of the same dimension $d$ and every $t\\in[0,1]$, does",
+      "id": "mixing-weights",
+      "lean_fragment": "      ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n        t * guoPartialNegativityReduced ρ + (1 - t) * guoPartialNegativityReduced σ ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\hat{h}\\bigl(t\\rho+(1-t)\\sigma\\bigr)\\ \\ge\\ t\\,\\hat{h}(\\rho)+(1-t)\\,\\hat{h}(\\sigma)$$\nhold?",
+      "id": "concavity-inequality",
+      "lean_fragment": "        t * guoPartialNegativityReduced ρ + (1 - t) * guoPartialNegativityReduced σ ≤\n          guoPartialNegativityReduced (t • ρ + (1 - t) • σ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-da07fea542f75db96591c9d4b3a16b680b35a5ab",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the weak concavity question for all finite dimensions at least two. The independently cited TrureTuring result refutes the full statement with density matrices in dimension three.",
+      "credit": "Yu Guo states the concavity conjecture on page 10 of arXiv:2212.06521v6. The fixed TrureTuring declaration PartialNegativityConcavityRefutation.result supplies the formal disproof.",
+      "motivation": "Proposition 2 identifies concavity of the reduced function as a necessary condition for entanglement monotonicity. The conjecture tests that condition for the function formed from the two largest eigenvalues.",
+      "statement": "For a complex density matrix $A$ of dimension $d\\ge 2$, write its eigenvalues in decreasing order, counting multiplicities, as $\\delta_1(A)\\ge\\delta_2(A)\\ge\\cdots\\ge\\delta_d(A)$. The reduced function of partial negativity is\n$$\\hat{h}(A)=\\sqrt{\\delta_1(A)\\delta_2(A)}.$$\n\nIs $\\hat{h}$ concave on the density matrices in every finite dimension $d\\ge 2$? That is, for every pair of density matrices $\\rho,\\sigma$ of the same dimension $d$ and every $t\\in[0,1]$, does\n$$\\hat{h}\\bigl(t\\rho+(1-t)\\sigma\\bigr)\\ \\ge\\ t\\,\\hat{h}(\\rho)+(1-t)\\,\\hat{h}(\\sigma)$$\nhold?",
+      "title": "Guo’s conjecture on concavity of the reduced function of partial negativity"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化任意有限维数至少为二时的普通凹性命题。独立引用的 TrureTuring 固定声明用三维密度矩阵否证该全称命题。",
+      "credit": "Yu Guo 在 arXiv:2212.06521v6 第 10 页提出凹性猜想。TrureTuring 的固定声明 PartialNegativityConcavityRefutation.result 给出形式化否证。",
+      "motivation": "原文命题 2 给出纠缠单调量的约化函数具有凹性这一必要条件。本题考察由密度矩阵两个最大特征值定义的部分负性约化函数是否满足该条件。",
+      "statement": "对维数 $d\\ge 2$ 的复密度矩阵 $A$，将其特征值按从大到小排列并计入重数，记为 $\\delta_1(A)\\ge\\delta_2(A)\\ge\\cdots\\ge\\delta_d(A)$。部分负性的约化函数定义为\n$$\\hat{h}(A)=\\sqrt{\\delta_1(A)\\delta_2(A)}.$$\n\n$\\hat{h}$ 在每个有限维数 $d\\ge 2$ 的密度矩阵集合上都具有凹性吗？也就是说，对任意两个同为 $d$ 维的密度矩阵 $\\rho,\\sigma$ 及任意 $t\\in[0,1]$，是否恒有\n$$\\hat{h}\\bigl(t\\rho+(1-t)\\sigma\\bigr)\\ \\ge\\ t\\,\\hat{h}(\\rho)+(1-t)\\,\\hat{h}(\\sigma)$$\n成立？",
+      "title": "Yu Guo 的部分负性约化函数凹性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215219-12F7-GuoPartialNegativityConcavity",
+  "review_scope": {
+    "boundary_cases": "The proposition covers dimension two, trace-one singular states, repeated eigenvalues and both endpoints of the weight interval. Endpoints give equality, and the nonstrict relation allows the paper’s distinct-state equality example.",
+    "correspondence": {
+      "conclusion": "The value of the reduced function at the mixture is at least the convex combination of the two individual values. The frozen Lean inequality writes the smaller side first.",
+      "correspondence": "The frozen README states the question and its assumptions. The definition in Target.lean sorts real characteristic roots and its proposition quantifies over the full density-matrix domain, preserving the affirmative direction of the question.",
+      "definitions": "Order the eigenvalues of each complex density matrix in decreasing order with multiplicities. Apply the square root to the product of its two leading entries.",
+      "hypotheses": "Choose a finite dimension at least two, two positive semidefinite complex square matrices of that dimension with unit trace, and a real weight in the closed unit interval.",
+      "reviewer": "site-review-EAYcD_fmJUaFjLfBHeNyqltaxdot83tEOK-8wIz41CA",
+      "scope": "Record ordinary concavity as Guo’s conjecture and read its dimension range as fixed in the archive. The equality example belongs to strict concavity, and the commuting midpoint assertion in reference [44] is a restriction of the reviewed claim.",
+      "source_statement": "Guo’s arXiv:2212.06521v6 asks on page 10 whether the reduced function in Eq. (15) is concave. The general inequality and quantifiers are specified after Eq. (3) on page 3."
+    },
+    "dependencies": "Target.lean imports Mathlib.Analysis.Matrix.Order directly. The spectral reading uses the Hermitian spectrum and its characteristic roots with multiplicity. The later proof citation refers to the separately pinned TrureTuring module.",
+    "domains": "The matrices are complex with both indices on the same Fin d. The density conditions specify the matrix domain, and t and the function values are real.",
+    "nonvacuity": "Normalized identities and rank-one diagonal projections give admissible states in each dimension d ≥ 2. The fixed refutation uses two distinct admissible matrices and an interior weight.",
+    "preparer": "site-publication-da07fea542f75db96591c9d4b3a16b680b35a5ab",
+    "reviewer": "site-review-EAYcD_fmJUaFjLfBHeNyqltaxdot83tEOK-8wIz41CA",
+    "source_sha256": "8122bd0939ad88de6a09a8bcdd70d890b9f08ea075c2cee3b2639c59fcb39238",
+    "target_digest": "6888a556745f8cbf2bfa8465caf169e454adcbaa504765b5f0753ee52d1df8d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yu Guo"
+    ],
+    "locator": "Printed p. 10, the paragraph after Eq. (15), “We conjecture that ĥ is concave [44].” The partial negativity and its reduced function are defined in Eqs. (14)–(15) on p. 9. The reduced-function concavity inequality follows Eq. (3) on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Yu Guo poses ordinary concavity as a conjecture in arXiv:2212.06521v6. The example on p. 10 establishes failure of strict concavity in dimension three. TrureTuring refutes ordinary concavity for the full conjecture in D5.S3.Quantum.Entanglement.PartialNegativityConcavityRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "da07fea542f75db96591c9d4b3a16b680b35a5ab",
+    "sha256": "8122bd0939ad88de6a09a8bcdd70d890b9f08ea075c2cee3b2639c59fcb39238"
+  },
+  "source_digest": "8122bd0939ad88de6a09a8bcdd70d890b9f08ea075c2cee3b2639c59fcb39238",
+  "sources": {
+    "README.md": {
+      "sha256": "8122bd0939ad88de6a09a8bcdd70d890b9f08ea075c2cee3b2639c59fcb39238"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\n\nopen Matrix Polynomial\nopen scoped ComplexOrder\n\n/-- Square root of the product of the first two entries of the decreasing list\nof real parts of characteristic roots. On density matrices these entries are\nthe two largest eigenvalues, counted with multiplicity. -/\nnoncomputable def guoPartialNegativityReduced {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  Real.sqrt (((A.charpoly.roots.map Complex.re).sort (· ≥ ·)).getD 0 0 *\n    ((A.charpoly.roots.map Complex.re).sort (· ≥ ·)).getD 1 0)\n\n/-- Guo's concavity conjecture on density matrices in every dimension at least two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ,\n    ρ.PosSemidef → ρ.trace = 1 → σ.PosSemidef → σ.trace = 1 →\n      ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n        t * guoPartialNegativityReduced ρ + (1 - t) * guoPartialNegativityReduced σ ≤\n          guoPartialNegativityReduced (t • ρ + (1 - t) • σ)\n",
+    "state": "preparing",
+    "target_digest": "6888a556745f8cbf2bfa8465caf169e454adcbaa504765b5f0753ee52d1df8d9"
+  },
+  "target_id": "proposition"
+}

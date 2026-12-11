@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two belongs to the target and dimension three belongs as well. The dimension bound excludes the one-dimensional space, where the second spectral slot would require an extension.",
+      "clause": "finite-dimensions",
+      "conclusion": "For each admissible d the assertion is concavity on the entire state space at that dimension. The result is universally quantified over the same dimension used in the matrix types.",
+      "definitions": "The state space of a finite complex Hilbert space is represented in an orthonormal basis by matrices indexed on both axes by Fin d. The basis representation preserves eigenvalues and convex combinations.",
+      "dependencies": "The dimension is a Lean natural number, and Fin d supplies the finite matrix index. The target refers to Mathlib matrix and polynomial definitions through its declared import.",
+      "hypotheses": "The lower bound on d makes both leading eigenvalue slots available. The matrix hypotheses on the two independently chosen states follow the dimension binder.",
+      "nonvacuity": "For every d ≥ 2 the normalized identity is positive semidefinite and has trace one. The paper itself also displays admissible states in dimension three.",
+      "quantifiers": "The conjecture ranges over density-matrix spaces in every finite dimension from two onward. Lean quantifies over each natural number d subject to 2 ≤ d before choosing the two states.",
+      "scope_and_credit": "The all-finite-dimensions reading follows Guo’s discussion of dimension two and higher dimensions on page 10, and is fixed explicitly in the TrureTuring source archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assumptions allow singular and repeated-eigenvalue states. Equal inputs are admissible and give equality in the weak concavity inequality.",
+      "clause": "density-matrices",
+      "conclusion": "The inequality concerns a pair of density matrices and their convex mixture. Closure under positive semidefiniteness and unit trace keeps the mixture within the domain of the spectral function.",
+      "definitions": "A complex density matrix is positive semidefinite with trace one. Matrix.PosSemidef gives the Hermitian positivity condition and Matrix.trace supplies the scalar trace.",
+      "dependencies": "The density conditions use Mathlib matrix positivity and trace, with complex entries and real scalar multiplication for mixing. No physical realizability assumption is required as a target hypothesis.",
+      "hypotheses": "The Lean fragment checks ρ.PosSemidef and ρ.trace = 1, then checks σ.PosSemidef and σ.trace = 1. Both matrices use Fin d on each axis and ℂ as entry type.",
+      "nonvacuity": "The state space contains trace-one rank-one diagonal projections, including distinct projections in every dimension d ≥ 2. It also contains the normalized identity.",
+      "quantifiers": "The two states are independently universally quantified in one and the same complex matrix space. The four following implications assert the two density conditions separately for each matrix.",
+      "scope_and_credit": "Page 2 defines S as the space of density matrices. Page 6, Proposition 2, uses any two states in the same reduced state space and applies the same mixing convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied eigenvalues appear in both list positions when their multiplicity warrants it. In dimension two, the two positions exhaust the list, even for a rank-one state.",
+      "clause": "ordered-spectrum",
+      "conclusion": "The first two positions of the sorted list supply δ₁(A) and δ₂(A). The mathematical indices start at one, while Lean getD positions 0 and 1 start at zero.",
+      "definitions": "The characteristic-root multiset records multiplicity. Positive semidefinite matrices are Hermitian with real eigenvalues, so mapping Complex.re and sorting by ≥ produces the displayed decreasing list.",
+      "dependencies": "The correspondence uses the Hermitian spectral theorem and the characteristic polynomial multiplicity convention. The Lean list comes from Mathlib roots, Complex.re, sort and getD.",
+      "hypotheses": "The interpretation of the sorted real parts as the spectrum uses Hermitian positivity for the inputs and its preservation by a convex mixture. Both spectral positions exist when d ≥ 2.",
+      "nonvacuity": "The normalized identity gives an admissible state with a repeated largest eigenvalue. A rank-one state supplies an example whose second entry is an actual zero eigenvalue.",
+      "quantifiers": "For each density matrix the spectral list is attached to that matrix alone. The target evaluates this rule separately at both states and their mixture.",
+      "scope_and_credit": "Guo uses descending Schmidt coefficients on page 3 and explicitly orders the density eigenvalues on page 5. Page 10 identifies the first two eigenvalues with the corresponding squared coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the second eigenvalue is zero, the output is zero as in the original formula. The defaults in getD are unreachable on the density-matrix domain with d ≥ 2.",
+      "clause": "reduced-function",
+      "conclusion": "Real.sqrt is applied to the product of the first and second entries. The same function is used for the matrices ρ and σ and for the matrix t • ρ + (1 − t) • σ.",
+      "definitions": "Equation (14) gives partial negativity and identifies its pure-state value with the product of the leading Schmidt coefficients. Equation (15) gives the square root of the corresponding two leading eigenvalues multiplied together.",
+      "dependencies": "Mathlib supplies the real square root, real parts and characteristic roots. Equation (14) motivates the reduced function and equation (15) supplies its mathematical definition.",
+      "hypotheses": "The paper identifies δ₁ and δ₂ with squared Schmidt coefficients of a purification. Positive semidefiniteness makes these eigenvalues nonnegative, and the dimension bound ensures two spectral entries.",
+      "nonvacuity": "A normalized identity has both chosen eigenvalues equal to 1/d and gives a positive value. A rank-one density matrix has a zero second eigenvalue, which is also admitted.",
+      "quantifiers": "The reduced function is evaluated at an arbitrary admissible density matrix A. Its dimension is inferred from the two Fin d indices in its argument type.",
+      "scope_and_credit": "The function under review is Guo’s ĥ on the reduced state in Eq. (15). The proposition concerns this spectral function on density matrices, with the convex-roof construction appearing as paper background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the inequality is equality at σ. At t = 1 it is equality at ρ. Every interior weight is also admitted, including the midpoint.",
+      "clause": "mixing-weights",
+      "conclusion": "Each admissible weight yields an instance of the concavity inequality with t multiplying ρ and 1 − t multiplying σ in both the state mixture and the weighted values.",
+      "definitions": "The weight interval [0,1] is expressed by 0 ≤ t and t ≤ 1. The complementary coefficient is 1 − t, and the state mixture uses real scalar actions on complex matrices.",
+      "dependencies": "The order and arithmetic are on the Lean real numbers. The matrix scalar action is the one for real weights acting on complex entries.",
+      "hypotheses": "Both real inequalities are weak. Together they make t and 1 − t nonnegative with sum one, exactly as in the concavity definition following Eq. (3).",
+      "nonvacuity": "The interval contains both endpoints and its midpoint. Dimension three trace-one diagonal states can therefore be tested with the admissible real weight t = 1/2.",
+      "quantifiers": "For every same-dimensional pair of states the claim ranges over every real t in the closed unit interval. The weight is chosen after the two states.",
+      "scope_and_credit": "Page 3 states the closed interval for general concavity after Eq. (3), and page 6 repeats the same condition. Reference [44] on page 14 mentions a midpoint specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted at both endpoints, at equal inputs and at the distinct page 10 example. That example rules out strict concavity in dimension three.",
+      "clause": "concavity-inequality",
+      "conclusion": "The Lean clause puts the weighted values on the left of ≤ and the value at the mixture on the right. This is the same weak inequality as the manuscript’s ≥ with the two sides exchanged.",
+      "definitions": "The left side of the manuscript inequality is the value of ĥ at the convex mixture. Its right side is the convex combination of the values of ĥ at the two separate inputs.",
+      "dependencies": "The inequality uses the reduced function already defined in Target.lean and Mathlib real order and matrix operations. The later reference proof imports the fixed TrureTuring module as a separate dependency.",
+      "hypotheses": "Both matrices are positive semidefinite with trace one in the same dimension. The mixing assumptions ensure that their combination is also a density matrix.",
+      "nonvacuity": "The admissible midpoint permits a nontrivial comparison for distinct diagonal states. The fixed TrureTuring result instantiates the full claim at such a pair in dimension three.",
+      "quantifiers": "The inequality is required after choosing an admissible dimension, two arbitrary density matrices and an arbitrary real mixing weight in the closed interval.",
+      "scope_and_credit": "Yu Guo conjectures ordinary concavity on page 10. TrureTuring supplies the separate refutation of the full claim at the fixed revision. The target still expresses Guo’s affirmative proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "789659bc83d3b005599ed72e44f0c811fe3897c5cfb0d3feab5c5fd051cb3af0",
+  "repository": "lean4human/L4H-20261209-215219-12F7-GuoPartialNegativityConcavity",
+  "reviewer_operation": "site-review-EAYcD_fmJUaFjLfBHeNyqltaxdot83tEOK-8wIz41CA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the finite dimension range and density-state hypotheses, the ordered spectrum and reduced-function formula, and the weight quantifiers and weak inequality. The README’s source note on line 14 identifies the conjecture on Guo’s page 10, its definition in Eqs. (14)–(15), and the concavity inequality following Eq. (3). Page 5 supplies the descending eigenvalue convention, and Proposition 2 on page 6 confirms the same-state-space domain. Page 10’s equality example addresses strict concavity. Reference [44] on page 14 addresses the commuting midpoint restriction. The target expresses the complete affirmative concavity claim, which a separate pinned TrureTuring declaration negates.",
+  "source_digest": "8122bd0939ad88de6a09a8bcdd70d890b9f08ea075c2cee3b2639c59fcb39238",
+  "target_id": "proposition"
+}
